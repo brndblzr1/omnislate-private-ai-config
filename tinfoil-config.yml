@@ -1,0 +1,49 @@
+# OmniSlate private AI — Tinfoil Container configuration
+# This file is public on purpose: anyone can check that the sealed container OmniSlate runs is the one described here.
+# Release a new version: edit, commit, run the Tinfoil Release workflow (e.g. v0.0.2), then Update in the dashboard.
+cvm-version: 0.14.7
+cpus: 2
+memory: 8192
+
+networks:
+  # The only places the service may call. Everything else is blocked.
+  egress:
+    egress: allowlist
+    allow:
+      - inference.tinfoil.sh            # Tinfoil's confidential model router (the AI model itself)
+      - aauombmnuduqcuifsdsd.supabase.co          # session-signature public keys only; no database access
+      - omnislate-api.onrender.com      # usage totals for billing (token counts, never content)
+      # + the GitHub / Sigstore hosts Tinfoil's SDK uses to verify the model enclave (to be confirmed in testing)
+
+containers:
+  - name: "omnislate-private-ai"
+    # Private image; this digest pins the exact build. Filled in at the first release.
+    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:DIGEST_AT_FIRST_RELEASE"
+    networks: [egress]
+    restart: always
+    tmpfs:
+      /tmp: "size=256m"
+    env:
+      # Measured: these values are part of what the proof covers.
+      - NODE_ENV: "production"
+      - PORT: "8080"
+      - ENCLAVE_MODE: "1"                 # stores nothing, writes no content to any log
+      - PRIVATE_TEXT: "tinfoil"
+      - PRIVATE_TEXT_EMAILS: "*"
+      - PRIVATE_TEXT_MODEL: "deepseek-v4-1-flash"
+      - PRIVATE_TEXT_REASONING: "off"
+      - PRIVATE_TEXT_CONCURRENCY: "3"
+      - SUPABASE_URL: "https://aauombmnuduqcuifsdsd.supabase.co"
+    secrets:
+      # Names only. Values are set in the Tinfoil dashboard and never appear here.
+      - TINFOIL_API_KEY                   # pays for the model calls
+      - ENCLAVE_METER_SECRET              # signs the usage totals sent back for billing
+
+shim:
+  upstream-port: 8080
+  paths:
+    - /private/*
+    - /health
+  origins:
+    - https://www.omnislateai.com
+    - https://filmmaker-studio.vercel.app
