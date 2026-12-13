@@ -10,15 +10,15 @@ networks:
   egress:
     egress: allowlist
     allow:
+      - atc.tinfoil.sh                  # Tinfoil's attestation service: proof the model runs in sealed hardware
       - inference.tinfoil.sh            # Tinfoil's confidential model router (the AI model itself)
       - aauombmnuduqcuifsdsd.supabase.co          # session-signature public keys only; no database access
       - omnislate-api.onrender.com      # usage totals for billing (token counts, never content)
-      # + the GitHub / Sigstore hosts Tinfoil's SDK uses to verify the model enclave (to be confirmed in testing)
 
 containers:
   - name: "omnislate-private-ai"
-    # Private image; this digest pins the exact build. Filled in at the first release.
-    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:DIGEST_AT_FIRST_RELEASE"
+    # Private image; this digest pins the exact build (v0.1.0).
+    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:8c8ac7c005d847e43dc21d8a385da68946564b9761cc61ae6786f2091c69b1d7"
     networks: [egress]
     restart: always
     tmpfs:

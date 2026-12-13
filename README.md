@@ -6,7 +6,7 @@ The service runs on [Tinfoil Containers](https://docs.tinfoil.sh/containers/over
 
 ## Status
 
-First release pending. The service image is still being built, so `tinfoil-config.yml` holds a placeholder digest and no release has been published. Nothing runs from this repository until the first tagged release.
+v0.1.0: first release. The image is pinned by digest in `tinfoil-config.yml`.
 
 ## What this repository contains
 
