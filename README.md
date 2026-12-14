@@ -6,7 +6,7 @@ The service runs on [Tinfoil Containers](https://docs.tinfoil.sh/containers/over
 
 ## Status
 
-v0.1.0: first release. The image is pinned by digest in `tinfoil-config.yml`.
+v0.1.1: runtime updated to the version Tinfoil recommends (v0.1.0's could not pull private images). The image is pinned by digest in `tinfoil-config.yml`.
 
 ## What this repository contains
 
