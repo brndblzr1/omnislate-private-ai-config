@@ -1,9 +1,9 @@
 # OmniSlate private AI — Tinfoil Container configuration
 # This file is public on purpose: anyone can check that the sealed container OmniSlate runs is the one described here.
 # Release a new version: edit, commit, run the Tinfoil Release workflow (e.g. v0.0.2), then Update in the dashboard.
-# 0.14.7 could not pull private images (fixed in 0.14.9+). CPU build of 0.15.9 (this service has no GPU); digest
-# checked against tinfoilsh/cvmimage v0.15.9's tinfoil-inference-v0.15.9-manifest.json.
-cvm-version: 0.15.9@sha256:fd61671855b4ef092e30ed08f80e6e9a6eb91cf9366f12613d58a5392290c164
+# 0.14.7 could not pull private images (fixed in 0.14.9+). 0.14.19 is the newest stable 0.14 release, and the
+# version Tinfoil's measure-image-action tests against; the 0.15.9 CPU pin was refused at deploy (14 Dec 2026).
+cvm-version: 0.14.19
 cpus: 2
 memory: 8192
 

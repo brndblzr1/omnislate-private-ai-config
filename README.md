@@ -6,7 +6,7 @@ The service runs on [Tinfoil Containers](https://docs.tinfoil.sh/containers/over
 
 ## Status
 
-v0.1.2: runtime updated to CVM 0.15.9 (CPU build); v0.1.0's runtime could not pull private images. The image is pinned by digest in `tinfoil-config.yml`.
+v0.1.3: runtime CVM 0.14.19; v0.1.0's runtime (0.14.7) could not pull private images. The image is pinned by digest in `tinfoil-config.yml`.
 
 ## What this repository contains
 
