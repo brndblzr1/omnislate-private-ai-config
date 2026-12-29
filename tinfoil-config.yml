@@ -20,7 +20,7 @@ networks:
 containers:
   - name: "omnislate-private-ai"
     # Private image; this digest pins the exact build (v0.1.6: every producer document, filmmaker_studio e089d7ee).
-    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:576f9d420d9e212547b3a94b87f6cfc550cf8865f68bd8083b3148fe32adfb06"
+    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:2a4129a3a2e86594420c1f23de00298d144423817c70e3e3849fddf0e876ba0b"
     networks: [egress]
     restart: always
     tmpfs:
@@ -35,6 +35,7 @@ containers:
       - PRIVATE_TEXT_MODEL: "deepseek-v4-1-flash"
       - PRIVATE_TEXT_REASONING: "off"
       - PRIVATE_TEXT_CONCURRENCY: "3"
+      - BREAKDOWN_SCENES_PER_BATCH: "6"
       - SUPABASE_URL: "https://aauombmnuduqcuifsdsd.supabase.co"
     secrets:
       # Names only. Values are set in the Tinfoil dashboard and never appear here.
