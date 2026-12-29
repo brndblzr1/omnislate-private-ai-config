@@ -20,7 +20,7 @@ networks:
 containers:
   - name: "omnislate-private-ai"
     # Private image; this digest pins the exact build (v0.1.6: every producer document, filmmaker_studio e089d7ee).
-    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:9a94bf3f964b2faca9986b2e4030d24ae51bba559236d0caf7f5b4a090278b36"
+    image: "ghcr.io/brndblzr1/omnislate-private-ai@sha256:1f8da5d6df0fc73ed73451911b89b60d3f8477269690c26bae8e8fe9495992ec"
     networks: [egress]
     restart: always
     tmpfs:
